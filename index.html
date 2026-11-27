@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoalsTrack - Defina. Acompanhe. Supere.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+</head>
+<body>
+
+  <section id="login-screen" class="login-wrapper">
+    <div class="login-container">
+      <div class="login-brand">
+        <h1>GoalsTrack</h1>
+        <p class="slogan">Defina. Acompanhe. Supere.</p>
+        <p class="slogan-desc">Acompanhe treinos, bata metas e conquiste resultados incríveis com o GoalsTrack.</p>
+      </div>
+
+      <div id="loginBox" class="card login-card">
+        <h2>Bem-vindo de volta!</h2>
+        <p class="subtitle">Faça login para acompanhar seu progresso.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="editEmail">E-mail *</label>
+            <input type="email" id="editEmail" placeholder="joao@goalstrack.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editPassword">Senha *</label>
+            <input type="password" id="editPassword" placeholder="••••••••" required />
+          </div>
+
+          <div class="login-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Lembrar-me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="link-green">Esqueceu a senha?</a>
+          </div>
+
+          <button type="submit" class="btn-green btn-block">Entrar</button>
+        </form>
+
+        <p class="register-footer">
+          Ainda não tem conta? <a href="#" id="showRegisterLink" class="link-green">Cadastre-se</a>
+        </p>
+      </div>
+
+      <div id="registerBox" class="card login-card hidden">
+        <h2>Criar Conta</h2>
+        <p class="subtitle">Preencha seus dados para começar do zero.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regName">Nome completo *</label>
+            <input type="text" id="regName" placeholder="João Silva" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">E-mail *</label>
+            <input type="email" id="regEmail" placeholder="joao@goalstrack.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Senha *</label>
+            <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" required />
+          </div>
+
+          <button type="submit" class="btn-green btn-block">Cadastrar e Entrar</button>
+        </form>
+
+        <p class="register-footer">
+          Já tem uma conta? <a href="#" id="showLoginLink" class="link-green">Fazer login</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div id="main-app" class="app-shell hidden">
+    <main class="content-area">
+
+      <section id="tab-dashboard" class="tab-view active">
+        <header class="page-header">
+          <h1 id="greetingText">Bom dia!</h1>
+          <p class="subtitle">Veja como está sua semana.</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Treinos da Semana</span>
+              <div class="icon-badge badge-blue">
+                <span class="material-symbols-rounded">directions_run</span>
+              </div>
+            </div>
+            <div class="stat-value" id="dashWorkoutsCount">0</div>
+            <div class="stat-unit">treinos</div>
+            <div class="stat-trend trend-up" id="dashWorkoutsTrend">Comece seu primeiro treino</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Distância Total</span>
+              <div class="icon-badge badge-green">
+                <span class="material-symbols-rounded">map</span>
+              </div>
+            </div>
+            <div class="stat-value" id="dashDistanceCount">0.0</div>
+            <div class="stat-unit">km</div>
+            <div class="stat-trend trend-up" id="dashDistanceTrend">0 km registrados</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Calorias Queimadas</span>
+              <div class="icon-badge badge-orange">
+                <span class="material-symbols-rounded">local_fire_department</span>
+              </div>
+            </div>
+            <div class="stat-value" id="dashCaloriesCount">0</div>
+            <div class="stat-unit">kcal</div>
+            <div class="stat-trend trend-up" id="dashCaloriesTrend">0 kcal acumuladas</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Metas Concluídas</span>
+              <div class="icon-badge badge-red">
+                <span class="material-symbols-rounded">star</span>
+              </div>
+            </div>
+            <div class="stat-value" id="dashGoalsCompleted">0</div>
+            <div class="stat-unit" id="dashGoalsTotal">de 0</div>
+            <div class="stat-trend trend-orange" id="dashGoalsPercent">+0% este mês</div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h2>Evolução Semanal</h2>
+          <p class="subtitle">Calorias queimadas nos últimos 7 dias</p>
+
+          <div class="bar-chart" id="weeklyBarChart">
+            <div class="bar-col">
+              <div class="bar" data-day="Seg" style="height: 6px;" title="Seg: 0 kcal"></div>
+              <span>Seg</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Ter" style="height: 6px;" title="Ter: 0 kcal"></div>
+              <span>Ter</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Qua" style="height: 6px;" title="Qua: 0 kcal"></div>
+              <span>Qua</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Qui" style="height: 6px;" title="Qui: 0 kcal"></div>
+              <span>Qui</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Sex" style="height: 6px;" title="Sex: 0 kcal"></div>
+              <span>Sex</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Sáb" style="height: 6px;" title="Sáb: 0 kcal"></div>
+              <span>Sáb</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar" data-day="Dom" style="height: 6px;" title="Dom: 0 kcal"></div>
+              <span>Dom</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Atividades Recentes</h2>
+            <span class="pill-green" id="dashTotalActivitiesPill">0 total</span>
+          </div>
+          <div id="dashboardActivitiesList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-history" class="tab-view">
+        <header class="page-header header-with-action">
+          <div>
+            <h1>Histórico</h1>
+            <p class="subtitle">Histórico completo de atividades.</p>
+          </div>
+          <button id="btnNewActivity" class="btn-green btn-sm">+ Nova Atividade</button>
+        </header>
+
+        <div class="card">
+          <div id="historyActivitiesList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-goals" class="tab-view">
+        <header class="page-header header-with-action">
+          <div>
+            <h1>Metas &amp; Conquistas</h1>
+            <p class="subtitle">Defina suas metas e acompanhe seu progresso.</p>
+          </div>
+          <button id="btnNewGoal" class="btn-green btn-sm">+ Nova Meta</button>
+        </header>
+
+        <div id="goalsList" class="goals-container"></div>
+      </section>
+
+      <section id="tab-profile" class="tab-view">
+        <header class="page-header">
+          <h1>Meu Perfil</h1>
+          <p class="subtitle">Gerencie suas informações pessoais.</p>
+        </header>
+
+        <div class="card profile-hero">
+          <div class="avatar-wrapper">
+            <div class="avatar-circle" id="avatarContainer" title="Clique para alterar a foto">
+              <span class="material-symbols-rounded" id="avatarDefaultIcon">person</span>
+              <img id="avatarImage" class="hidden" alt="Foto de perfil" />
+            </div>
+            <button type="button" id="btnChangePhoto" class="avatar-edit-badge" title="Alterar foto">
+              <span class="material-symbols-rounded">photo_camera</span>
+            </button>
+            <input type="file" id="avatarInput" accept="image/*" class="hidden" />
+          </div>
+
+          <h2 id="profileDisplayName">Usuário</h2>
+          <p id="profileDisplayEmail" class="subtitle">usuario@goalstrack.com</p>
+
+          <div class="photo-actions">
+            <button type="button" id="btnUploadPhotoText" class="btn-outline-green">Alterar foto de perfil</button>
+            <button type="button" id="btnRemovePhoto" class="btn-outline-red hidden">Remover foto</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Informações Pessoais</h3>
+          <div class="form-group">
+            <label for="editName">Nome</label>
+            <input type="text" id="editName" value="" />
+          </div>
+          <div class="form-group">
+            <label for="profileEmail">E-mail</label>
+            <input type="email" id="profileEmail" value="" disabled />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Métricas Corporais</h3>
+          <div class="metrics-row">
+            <div class="form-group">
+              <label for="editWeight">Peso (kg)</label>
+              <input type="number" id="editWeight" placeholder="Ex: 75" step="0.1" min="20" max="300" />
+            </div>
+            <div class="form-group">
+              <label for="editHeight">Altura (cm)</label>
+              <input type="number" id="editHeight" placeholder="Ex: 175" step="1" min="100" max="250" />
+            </div>
+          </div>
+
+          <div class="bmi-box">
+            <div>
+              <span class="bmi-label">Índice de Massa Corporal</span>
+              <div id="txtBMICategory" class="bmi-category">Informe peso e altura</div>
+            </div>
+            <div id="txtBMI" class="bmi-number">--</div>
+          </div>
+        </div>
+
+        <button id="btnLogout" class="btn-logout">
+          <span class="material-symbols-rounded">logout</span>
+          Sair da Conta
+        </button>
+
+        <footer class="app-footer">
+          <p>GoalsTrack v1.0</p>
+        </footer>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="tab-dashboard">
+        <span class="material-symbols-rounded">dashboard</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-target="tab-history">
+        <span class="material-symbols-rounded">history</span>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-item" data-target="tab-goals">
+        <span class="material-symbols-rounded">track_changes</span>
+        <span>Metas</span>
+      </button>
+      <button class="nav-item" data-target="tab-profile">
+        <span class="material-symbols-rounded">person</span>
+        <span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="goalModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Nova Meta</h3>
+        <button id="closeModalBtn" class="icon-close">&times;</button>
+      </div>
+      <form id="newGoalForm">
+        <div class="form-group">
+          <label for="goalTitle">Título da Meta *</label>
+          <input type="text" id="goalTitle" placeholder="Ex: Correr 30km" required />
+        </div>
+        <div class="metrics-row">
+          <div class="form-group">
+            <label for="goalCurrent">Progresso Atual *</label>
+            <input type="number" id="goalCurrent" value="0" step="0.1" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="goalTarget">Objetivo *</label>
+            <input type="number" id="goalTarget" placeholder="30" step="0.1" min="1" required />
+          </div>
+        </div>
+        <div class="metrics-row">
+          <div class="form-group">
+            <label for="goalUnit">Unidade</label>
+            <select id="goalUnit">
+              <option value="km">km</option>
+              <option value="treinos">treinos</option>
+              <option value="kcal">kcal</option>
+              <option value="min">minutos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goalColor">Categoria</label>
+            <select id="goalColor">
+              <option value="green">Corrida (Verde)</option>
+              <option value="blue">Frequência (Azul)</option>
+              <option value="orange">Calorias (Laranja)</option>
+              <option value="purple">Ciclismo (Roxo)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-green btn-block">Salvar Meta</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="activityModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Registrar Atividade</h3>
+        <button id="closeActivityModalBtn" class="icon-close">&times;</button>
+      </div>
+      <form id="newActivityForm">
+        <div class="metrics-row">
+          <div class="form-group">
+            <label for="actType">Modalidade *</label>
+            <select id="actType">
+              <option value="Corrida">Corrida</option>
+              <option value="Musculação">Musculação</option>
+              <option value="Ciclismo">Ciclismo</option>
+              <option value="Natação">Natação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="actDay">Dia da Semana *</label>
+            <select id="actDay">
+              <option value="Seg">Segunda</option>
+              <option value="Ter">Terça</option>
+              <option value="Qua">Quarta</option>
+              <option value="Qui">Quinta</option>
+              <option value="Sex">Sexta</option>
+              <option value="Sáb">Sábado</option>
+              <option value="Dom">Domingo</option>
+            </select>
+          </div>
+        </div>
+        <div class="metrics-row">
+          <div class="form-group">
+            <label for="actDuration">Duração (min) *</label>
+            <input type="number" id="actDuration" placeholder="35" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="actDistance">Distância (km)</label>
+            <input type="number" id="actDistance" placeholder="0" step="0.1" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="actCalories">Calorias Queimadas (kcal) *</label>
+          <input type="number" id="actCalories" placeholder="350" min="1" required />
+        </div>
+        <button type="submit" class="btn-green btn-block">Salvar Atividade</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
